@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: library-management
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/library_db?useSSL=false&serverTimezone=UTC&rewriteBatchedStatements=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50          # Tune for 1M user-minutes; VT handles the rest
+      idle-timeout: 30000
+      connection-timeout: 20000
+      pool-name: LibraryHikariPool
+      data-source-properties:
+        cachePrepStmts: true
+        prepStmtCacheSize: 250
+        prepStmtCacheSqlLimit: 2048
+        useServerPrepStmts: true
+
+  spring:
+    lifecycle:
+      timeout-per-shutdown-phase: 30s
+
+  jpa:
+    hibernate:
+      ddl-auto: validate              # Flyway owns schema; Hibernate just validates
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          batch_size: 50             # Batch inserts for notification logging
+          order_inserts: true
+          order_updates: true
+        format_sql: false
+        default_batch_fetch_size: 50
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  threads:
+    virtual:
+      enabled: true                  # Java 21 Virtual Threads — key for 1M user-minutes
+
+notification:
+  worker:
+    core-pool-size: 4
+    max-pool-size: 20
+    queue-capacity: 10000
+    thread-name-prefix: notification-
+
+server:
+  port: 8080
+  shutdown: graceful
+  tomcat:
+    threads:
+      max: 200                       # VT replaces these; kept as safety net
+    accept-count: 500
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.library: INFO
+    org.springframework.orm.jpa: WARN

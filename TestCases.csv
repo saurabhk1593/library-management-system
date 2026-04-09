@@ -1,0 +1,93 @@
+Test ID,Category,Test Type,Module,Test Class,Test Name,Description,Expected Result,HTTP Method,Endpoint,Status Code
+TC001,Unit Test,Controller,Book,BookControllerTest,createBook_201,POST /books with valid payload,Book created successfully,POST,/api/v1/books,201
+TC002,Unit Test,Controller,Book,BookControllerTest,createBook_400_blankTitle,POST /books when title is blank,Validation error returned,POST,/api/v1/books,400
+TC003,Unit Test,Controller,Book,BookControllerTest,createBook_400_invalidYear,POST /books when publishedYear out of range,Validation error returned,POST,/api/v1/books,400
+TC004,Unit Test,Controller,Book,BookControllerTest,createBook_409_duplicateIsbn,POST /books when ISBN already exists,Conflict error returned,POST,/api/v1/books,409
+TC005,Unit Test,Controller,Book,BookControllerTest,listBooks_200,GET /books returns paginated list,Paginated book list returned,GET,/api/v1/books,200
+TC006,Unit Test,Controller,Book,BookControllerTest,getBook_200,GET /books/{id} when found,Book details returned,GET,/api/v1/books/{id},200
+TC007,Unit Test,Controller,Book,BookControllerTest,getBook_404,GET /books/{id} when not found,Not found error returned,GET,/api/v1/books/{id},404
+TC008,Unit Test,Controller,Book,BookControllerTest,updateBook_200,PATCH /books/{id} with status update,Book updated successfully,PATCH,/api/v1/books/{id},200
+TC009,Unit Test,Controller,Book,BookControllerTest,deleteBook_204,DELETE /books/{id} on success,No content returned,DELETE,/api/v1/books/{id},204
+TC010,Unit Test,Controller,Book,BookControllerTest,deleteBook_404,DELETE /books/{id} when not found,Not found error returned,DELETE,/api/v1/books/{id},404
+TC011,Unit Test,Controller,Book,BookControllerTest,searchBooks_200,GET /books/search with results,Search results returned,GET,/api/v1/books/search,200
+TC012,Unit Test,Service,Book,BookServiceTest,createBook_success,Create book when ISBN is unique,Book created and saved,N/A,N/A,N/A
+TC013,Unit Test,Service,Book,BookServiceTest,createBook_duplicateIsbn,Throw DuplicateResourceException when ISBN exists,Exception thrown - ISBN exists,N/A,N/A,N/A
+TC014,Unit Test,Service,Book,BookServiceTest,createBook_defaultsStatus,Default availabilityStatus to AVAILABLE when null,Status defaults to AVAILABLE,N/A,N/A,N/A
+TC015,Unit Test,Service,Book,BookServiceTest,listBooks_pagination,Return paginated list of books,Pagination metadata correct,N/A,N/A,N/A
+TC016,Unit Test,Service,Book,BookServiceTest,listBooks_filterByAuthor,Filter books by author name,Filtered results returned,N/A,N/A,N/A
+TC017,Unit Test,Service,Book,BookServiceTest,getBook_found,Return book by ID when found,Book returned,N/A,N/A,N/A
+TC018,Unit Test,Service,Book,BookServiceTest,getBook_notFound,Throw ResourceNotFoundException when not found,Exception thrown,N/A,N/A,N/A
+TC019,Unit Test,Service,Book,BookServiceTest,updateBook_partialUpdate,Update book fields partially,Fields updated correctly,N/A,N/A,N/A
+TC020,Unit Test,Service,Book,BookServiceTest,updateBook_triggersNotification,Trigger notification when BORROWED to AVAILABLE,Notification service called,N/A,N/A,N/A
+TC021,Unit Test,Service,Book,BookServiceTest,updateBook_noNotificationOnBorrow,NOT trigger notification when AVAILABLE to BORROWED,Notification service not called,N/A,N/A,N/A
+TC022,Unit Test,Service,Book,BookServiceTest,updateBook_duplicateIsbn,Throw DuplicateResourceException on conflicting ISBN,Exception thrown,N/A,N/A,N/A
+TC023,Unit Test,Service,Book,BookServiceTest,deleteBook_success,Soft-delete existing book,Book marked as deleted,N/A,N/A,N/A
+TC024,Unit Test,Service,Book,BookServiceTest,deleteBook_notFound,Throw ResourceNotFoundException when book not found,Exception thrown,N/A,N/A,N/A
+TC025,Unit Test,Service,Book,BookServiceTest,searchBooks_found,Return books matching search query,Matching books returned,N/A,N/A,N/A
+TC026,Unit Test,Service,Book,BookServiceTest,searchBooks_blankQuery,Throw IllegalArgumentException on blank query,Exception thrown,N/A,N/A,N/A
+TC027,Unit Test,Repository,Book,BookRepositoryTest,existsByIsbn_found,existsByIsbn returns true for existing ISBN,True returned,N/A,N/A,N/A
+TC028,Unit Test,Repository,Book,BookRepositoryTest,existsByIsbn_notFound,existsByIsbn returns false for unknown ISBN,False returned,N/A,N/A,N/A
+TC029,Unit Test,Repository,Book,BookRepositoryTest,existsByIsbnAndIdNot,existsByIsbnAndIdNot excludes the current book,Correct boolean returned,N/A,N/A,N/A
+TC030,Unit Test,Repository,Book,BookRepositoryTest,findByIdAndDeletedFalse_active,findByIdAndDeletedFalse returns present for active book,Optional with book returned,N/A,N/A,N/A
+TC031,Unit Test,Repository,Book,BookRepositoryTest,findByIdAndDeletedFalse_afterSoftDelete,findByIdAndDeletedFalse returns empty after soft-delete,Empty optional returned,N/A,N/A,N/A
+TC032,Unit Test,Repository,Book,BookRepositoryTest,softDeleteById_setsFlag,softDeleteById sets deleted=true without loading entity,Affected rows = 1,N/A,N/A,N/A
+TC033,Unit Test,Repository,Book,BookRepositoryTest,softDeleteById_notFound,softDeleteById returns 0 for non-existent id,Affected rows = 0,N/A,N/A,N/A
+TC034,Unit Test,Repository,Book,BookRepositoryTest,findAllWithFilters_noFilter,findAllWithFilters returns all active books when no filter,All active books returned,N/A,N/A,N/A
+TC035,Unit Test,Repository,Book,BookRepositoryTest,findAllWithFilters_byAuthor,findAllWithFilters filters by author,Filtered books returned,N/A,N/A,N/A
+TC036,Unit Test,Repository,Book,BookRepositoryTest,findAllWithFilters_byYear,findAllWithFilters filters by publishedYear,Filtered books returned,N/A,N/A,N/A
+TC037,Unit Test,Repository,Book,BookRepositoryTest,findAllWithFilters_excludesSoftDeleted,findAllWithFilters excludes soft-deleted books,Deleted books excluded,N/A,N/A,N/A
+TC038,Unit Test,Repository,Book,BookRepositoryTest,searchByTitleOrAuthor_partialTitle,searchByTitleOrAuthor finds by partial title (case-insensitive),Matching book found,N/A,N/A,N/A
+TC039,Unit Test,Repository,Book,BookRepositoryTest,searchByTitleOrAuthor_partialAuthor,searchByTitleOrAuthor finds by partial author (case-insensitive),Matching book found,N/A,N/A,N/A
+TC040,Unit Test,Repository,Book,BookRepositoryTest,searchByTitleOrAuthor_noMatch,searchByTitleOrAuthor returns empty for no match,Empty result returned,N/A,N/A,N/A
+TC041,Unit Test,Repository,Book,BookRepositoryTest,findAllWithFilters_pagination,findAllWithFilters respects page size,Correct pagination,N/A,N/A,N/A
+TC042,Unit Test,Service,Wishlist,WishlistServiceTest,addToWishlist_success,addToWishlist success when not already wishlisted,Wishlist entry created,N/A,N/A,N/A
+TC043,Unit Test,Service,Wishlist,WishlistServiceTest,addToWishlist_duplicate,addToWishlist returns 409 when already wishlisted,DuplicateResourceException thrown,N/A,N/A,N/A
+TC044,Unit Test,Service,Wishlist,WishlistServiceTest,addToWishlist_userNotFound,addToWishlist returns 404 when user does not exist,ResourceNotFoundException thrown,N/A,N/A,N/A
+TC045,Unit Test,Service,Wishlist,WishlistServiceTest,addToWishlist_bookNotFound,addToWishlist returns 404 when book does not exist,ResourceNotFoundException thrown,N/A,N/A,N/A
+TC046,Unit Test,Service,Wishlist,WishlistServiceTest,removeFromWishlist_success,removeFromWishlist success when entry exists,Wishlist entry deleted,N/A,N/A,N/A
+TC047,Unit Test,Service,Wishlist,WishlistServiceTest,removeFromWishlist_notFound,removeFromWishlist returns 404 when entry not found,ResourceNotFoundException thrown,N/A,N/A,N/A
+TC048,Unit Test,Service,Notification,NotificationServiceTest,notifyWishlistedUsers_fanOut,Log and dispatch notifications for all wishlisters,All users notified,N/A,N/A,N/A
+TC049,Unit Test,Service,Notification,NotificationServiceTest,notifyWishlistedUsers_noWishlisters,Skip dispatch when no wishlist entries exist,No notifications sent,N/A,N/A,N/A
+TC050,Unit Test,Service,Notification,NotificationServiceTest,notifyWishlistedUsers_messageFormat,Notification message follows the required format,Correct message format,N/A,N/A,N/A
+TC051,Unit Test,Domain,Book,BookTest,isBecomingAvailable_trueCase,isBecomingAvailable returns true for BORROWED to AVAILABLE,True returned,N/A,N/A,N/A
+TC052,Unit Test,Domain,Book,BookTest,isBecomingAvailable_alreadyAvailable,isBecomingAvailable returns false for AVAILABLE to AVAILABLE,False returned,N/A,N/A,N/A
+TC053,Unit Test,Domain,Book,BookTest,isBecomingAvailable_noChange,isBecomingAvailable returns false for BORROWED to BORROWED,False returned,N/A,N/A,N/A
+TC054,Unit Test,Domain,Book,BookTest,softDelete_setsFlags,softDelete sets deleted flag and deletedAt timestamp,Flags set correctly,N/A,N/A,N/A
+TC055,Integration Test,E2E,Book,LibraryIntegrationTest,bookLifecycle,Full book lifecycle: create - read - update - delete,Complete CRUD flow works,CRUD,/api/v1/books,201/200/204
+TC056,Integration Test,E2E,Book,LibraryIntegrationTest,duplicateIsbn_returns409,Duplicate ISBN returns 409 Conflict,Conflict error returned,POST,/api/v1/books,409
+TC057,Integration Test,E2E,Book,LibraryIntegrationTest,listBooks_paginatedWithSeedData,Paginated list returns seed books with metadata,Pagination works correctly,GET,/api/v1/books,200
+TC058,Integration Test,E2E,Book,LibraryIntegrationTest,listBooks_filterByAuthor,Filter books by author name,Filtered results correct,GET,/api/v1/books?author=,200
+TC059,Integration Test,E2E,Book,LibraryIntegrationTest,searchBooks_partialTitleMatch,Search finds books by partial title match,Search results correct,GET,/api/v1/books/search,200
+TC060,Integration Test,E2E,Book,LibraryIntegrationTest,searchBooks_partialAuthorMatch,Search finds books by partial author match,Search results correct,GET,/api/v1/books/search,200
+TC061,Integration Test,E2E,Book,LibraryIntegrationTest,searchBooks_blankQuery_400,Search with blank query returns 400,Validation error returned,GET,/api/v1/books/search,400
+TC062,Integration Test,E2E,Wishlist,LibraryIntegrationTest,wishlist_addAndRemove,Add and remove wishlist entry with duplicate/not found checks,Wishlist CRUD works,POST/DELETE,/api/v1/users/{userId}/wishlist/{bookId},201/204/409/404
+TC063,Integration Test,E2E,Notification,LibraryIntegrationTest,returnBook_triggersAsyncNotifications,Returning a book triggers async notifications for all wishlisters,Async notifications created,PATCH,/api/v1/books/{id},200
+TC064,Integration Test,E2E,Notification,LibraryIntegrationTest,borrowBook_doesNotTriggerNotifications,Borrowing a book does NOT trigger notifications,No notifications created,PATCH,/api/v1/books/{id},200
+TC065,API Test,Postman,Book,Postman Collection,Create Book,Create a new book with valid data,Book created with 201,POST,/api/v1/books,201
+TC066,API Test,Postman,Book,Postman Collection,Create Book - Pragmatic Programmer,Create sample book - The Pragmatic Programmer,Book created with 201,POST,/api/v1/books,201
+TC067,API Test,Postman,Book,Postman Collection,Create Book - Design Patterns,Create sample book - Design Patterns (BORROWED),Book created with 201,POST,/api/v1/books,201
+TC068,API Test,Postman,Book,Postman Collection,List All Books,Get all books with default pagination,Books list returned,GET,/api/v1/books,200
+TC069,API Test,Postman,Book,Postman Collection,List Books - With Pagination,Get books with custom page and size,Paginated list returned,GET,/api/v1/books?page=0&size=10,200
+TC070,API Test,Postman,Book,Postman Collection,List Books - Filter by Author,Filter books by author name,Filtered books returned,GET,/api/v1/books?author=Robert,200
+TC071,API Test,Postman,Book,Postman Collection,List Books - Filter by Published Year,Filter books by published year,Filtered books returned,GET,/api/v1/books?publishedYear=2008,200
+TC072,API Test,Postman,Book,Postman Collection,List Books - Combined Filters,Filter books with multiple criteria,Filtered books returned,GET,/api/v1/books?author=Robert&publishedYear=2008,200
+TC073,API Test,Postman,Book,Postman Collection,Get Book by ID,Get a specific book by its ID,Book details returned,GET,/api/v1/books/{id},200
+TC074,API Test,Postman,Book,Postman Collection,Get Book - Not Found,Test 404 response for non-existent book,Not found error,GET,/api/v1/books/99999,404
+TC075,API Test,Postman,Book,Postman Collection,Search Books,Search books by title or author,Search results returned,GET,/api/v1/books/search?query=clean,200
+TC076,API Test,Postman,Book,Postman Collection,Search Books - With Pagination,Search books with pagination,Paginated search results,GET,/api/v1/books/search?query=code&page=0&size=5,200
+TC077,API Test,Postman,Book,Postman Collection,Update Book - Partial (Title),Partial update - only update title,Title updated,PATCH,/api/v1/books/{id},200
+TC078,API Test,Postman,Book,Postman Collection,Update Book - Change Status,Update book availability status,Status updated,PATCH,/api/v1/books/{id},200
+TC079,API Test,Postman,Book,Postman Collection,Update Book - Multiple Fields,Update multiple book fields at once,Multiple fields updated,PATCH,/api/v1/books/{id},200
+TC080,API Test,Postman,Book,Postman Collection,Delete Book,Soft delete a book,No content returned,DELETE,/api/v1/books/{id},204
+TC081,API Test,Postman,Wishlist,Postman Collection,Add Book to Wishlist,Add a book to user's wishlist,Wishlist entry created,POST,/api/v1/users/{userId}/wishlist/{bookId},201
+TC082,API Test,Postman,Wishlist,Postman Collection,Add Another Book to Wishlist,Add book ID 2 to wishlist,Wishlist entry created,POST,/api/v1/users/{userId}/wishlist/2,201
+TC083,API Test,Postman,Wishlist,Postman Collection,Remove Book from Wishlist,Remove a book from user's wishlist,No content returned,DELETE,/api/v1/users/{userId}/wishlist/{bookId},204
+TC084,API Test,Postman,Validation,Postman Collection,Create Book - Missing Title,Test validation - missing required title field,Validation error,POST,/api/v1/books,400
+TC085,API Test,Postman,Validation,Postman Collection,Create Book - Invalid ISBN,Test validation - invalid ISBN format,Validation error,POST,/api/v1/books,400
+TC086,API Test,Postman,Validation,Postman Collection,Create Book - Invalid Year,Test validation - published year before 1000,Validation error,POST,/api/v1/books,400
+TC087,API Test,Postman,Validation,Postman Collection,List Books - Invalid Page Size,Test validation - page size exceeds max (100),Validation error,GET,/api/v1/books?page=0&size=200,400
+TC088,API Test,Postman,Actuator,Postman Collection,Health Check,Check application health status,Status UP,GET,/actuator/health,200
+TC089,API Test,Postman,Actuator,Postman Collection,Application Info,Get application information,Info returned,GET,/actuator/info,200
+TC090,API Test,Postman,Actuator,Postman Collection,Metrics,List all available metrics,Metrics list returned,GET,/actuator/metrics,200
+TC091,API Test,Postman,Actuator,Postman Collection,Metrics - JVM Memory,Get JVM memory usage metrics,Memory metrics returned,GET,/actuator/metrics/jvm.memory.used,200
+TC092,API Test,Postman,Actuator,Postman Collection,Metrics - HTTP Requests,Get HTTP request metrics,Request metrics returned,GET,/actuator/metrics/http.server.requests,200

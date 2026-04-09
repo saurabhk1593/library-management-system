@@ -1,0 +1,817 @@
+{
+	"info": {
+		"_postman_id": "library-mgmt-collection-001",
+		"name": "Library Management API",
+		"description": "Complete API collection for Library Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "bookId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Books",
+			"description": "Book CRUD operations",
+			"item": [
+				{
+					"name": "Create Book",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Clean Code\",\n    \"author\": \"Robert C. Martin\",\n    \"isbn\": \"9780132350884\",\n    \"publishedYear\": 2008,\n    \"availabilityStatus\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Create a new book in the library"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test('Response has book data', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.collectionVariables.set('bookId', jsonData.data.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Create Book - The Pragmatic Programmer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"The Pragmatic Programmer\",\n    \"author\": \"David Thomas\",\n    \"isbn\": \"9780135957059\",\n    \"publishedYear\": 2019,\n    \"availabilityStatus\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Create another sample book"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Book - Design Patterns",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Design Patterns: Elements of Reusable Object-Oriented Software\",\n    \"author\": \"Gang of Four\",\n    \"isbn\": \"9780201633610\",\n    \"publishedYear\": 1994,\n    \"availabilityStatus\": \"BORROWED\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Create a borrowed book"
+					},
+					"response": []
+				},
+				{
+					"name": "List All Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Get all books with default pagination (page=0, size=20)"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has pagination info', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('content');",
+									"    pm.expect(jsonData.data).to.have.property('totalElements');",
+									"    pm.expect(jsonData.data).to.have.property('totalPages');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "List Books - With Pagination",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get books with custom pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "List Books - Filter by Author",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books?author=Robert",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "author",
+									"value": "Robert"
+								}
+							]
+						},
+						"description": "Filter books by author name"
+					},
+					"response": []
+				},
+				{
+					"name": "List Books - Filter by Published Year",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books?publishedYear=2008",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "publishedYear",
+									"value": "2008"
+								}
+							]
+						},
+						"description": "Filter books by published year"
+					},
+					"response": []
+				},
+				{
+					"name": "List Books - Combined Filters",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books?author=Robert&publishedYear=2008&page=0&size=5",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "author",
+									"value": "Robert"
+								},
+								{
+									"key": "publishedYear",
+									"value": "2008"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Filter books with multiple criteria"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Book by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "{{bookId}}"]
+						},
+						"description": "Get a specific book by its ID"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has book properties', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('title');",
+									"    pm.expect(jsonData.data).to.have.property('author');",
+									"    pm.expect(jsonData.data).to.have.property('isbn');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Book - Not Found",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/99999",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "99999"]
+						},
+						"description": "Test 404 response for non-existent book"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 404', function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Search Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/search?query=clean",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "search"],
+							"query": [
+								{
+									"key": "query",
+									"value": "clean"
+								}
+							]
+						},
+						"description": "Search books by title or author"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has search results', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('content');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Search Books - With Pagination",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/search?query=code&page=0&size=5",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "search"],
+							"query": [
+								{
+									"key": "query",
+									"value": "code"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Search books with pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Book - Partial (Title)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Clean Code: A Handbook of Agile Software Craftsmanship\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "{{bookId}}"]
+						},
+						"description": "Partial update - only update title"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Title was updated', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.title).to.include('Handbook');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Update Book - Change Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"availabilityStatus\": \"BORROWED\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "{{bookId}}"]
+						},
+						"description": "Update book availability status"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Book - Multiple Fields",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Clean Code (Updated Edition)\",\n    \"publishedYear\": 2009,\n    \"availabilityStatus\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "{{bookId}}"]
+						},
+						"description": "Update multiple book fields at once"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Book",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books", "{{bookId}}"]
+						},
+						"description": "Soft delete a book"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 204', function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Wishlist",
+			"description": "User wishlist operations",
+			"item": [
+				{
+					"name": "Add Book to Wishlist",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/users/{{userId}}/wishlist/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "users", "{{userId}}", "wishlist", "{{bookId}}"]
+						},
+						"description": "Add a book to user's wishlist"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test('Success message returned', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.include('wishlist');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Add Another Book to Wishlist",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/users/{{userId}}/wishlist/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "users", "{{userId}}", "wishlist", "2"]
+						},
+						"description": "Add book ID 2 to wishlist"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Book from Wishlist",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/users/{{userId}}/wishlist/{{bookId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "users", "{{userId}}", "wishlist", "{{bookId}}"]
+						},
+						"description": "Remove a book from user's wishlist"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 204', function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Validation Tests",
+			"description": "Test validation error responses",
+			"item": [
+				{
+					"name": "Create Book - Missing Title",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"author\": \"Test Author\",\n    \"isbn\": \"9780132350884\",\n    \"publishedYear\": 2020,\n    \"availabilityStatus\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Test validation - missing required title field"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Create Book - Invalid ISBN",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Test Book\",\n    \"author\": \"Test Author\",\n    \"isbn\": \"invalid-isbn\",\n    \"publishedYear\": 2020,\n    \"availabilityStatus\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Test validation - invalid ISBN format"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Create Book - Invalid Year",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Test Book\",\n    \"author\": \"Test Author\",\n    \"isbn\": \"9780132350884\",\n    \"publishedYear\": 500,\n    \"availabilityStatus\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"]
+						},
+						"description": "Test validation - published year before 1000"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "List Books - Invalid Page Size",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/books?page=0&size=200",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "200"
+								}
+							]
+						},
+						"description": "Test validation - page size exceeds max (100)"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 400', function () {",
+									"    pm.response.to.have.status(400);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Actuator",
+			"description": "Spring Boot Actuator endpoints for monitoring",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "health"]
+						},
+						"description": "Check application health status"
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Status is UP', function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql('UP');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					]
+				},
+				{
+					"name": "Application Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/info",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "info"]
+						},
+						"description": "Get application information"
+					},
+					"response": []
+				},
+				{
+					"name": "Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/metrics",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "metrics"]
+						},
+						"description": "List all available metrics"
+					},
+					"response": []
+				},
+				{
+					"name": "Metrics - JVM Memory",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/metrics/jvm.memory.used",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "metrics", "jvm.memory.used"]
+						},
+						"description": "Get JVM memory usage metrics"
+					},
+					"response": []
+				},
+				{
+					"name": "Metrics - HTTP Requests",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/metrics/http.server.requests",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "metrics", "http.server.requests"]
+						},
+						"description": "Get HTTP request metrics"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
